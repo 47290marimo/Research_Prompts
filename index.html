@@ -100,7 +100,7 @@ function render(){
  let title,text;
  if(sel.type=='role'){title='R0'+sel.idx+' '+roles[sel.idx][0];
   $('guide').innerHTML='<strong>'+title+'</strong><p>'+roles[sel.idx][1]+'</p>';
-  text=['研究團隊 V3.0｜'+title,'目前學習階段｜'+stages[stage][0]+'（'+stages[stage][1]+'）',
+  text=['研究團隊 V3.0｜'+title,
   '研究主題｜'+topic,'委託目的與限制｜'+goal,
   '以繁體中文先給結論，專有名詞首次出現附白話解釋。不得自動建立課程、測驗、複習或追蹤排程。',
   '【執行範圍】只執行下列角色任務，不自動延伸為整隊研究。',
@@ -108,7 +108,6 @@ function render(){
  }else{const m=modes[sel.idx];title=m[0];
   $('guide').innerHTML='<strong>'+m[2]+'</strong><p>請提供　'+m[3]+'</p><p>會得到　'+m[4]+'</p>';
   text=[(m[1].startsWith('BT')?'策略回測':'研究團隊 V3.0')+'｜'+title,
-  '目前學習階段｜'+stages[stage][0]+'（'+stages[stage][1]+'；過關標準：'+stages[stage][2]+'）',
   '研究主題／問題｜'+topic,'委託目的與限制｜'+goal];
   if(spec)text.push('既有資料與試驗紀錄｜'+spec);
   text.push('以繁體中文先給結論，專有名詞首次出現附白話解釋。不得自動建立課程、測驗、複習或追蹤排程。');
