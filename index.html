@@ -1,71 +1,142 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究團隊指令庫 V2.0</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究工作台 V3.0｜學習路徑＋研究團隊＋回測</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#193937;font:16px/1.65 system-ui}header{background:#123d39;color:white;padding:25px max(5%,(100% - 1020px)/2)}small{color:#b5e4bf;letter-spacing:2px}h1{margin:4px 0;font-size:27px}main{width:92%;max-width:1020px;margin:20px auto;display:grid;grid-template-columns:2fr 3fr;gap:16px}section{background:white;border:1px solid #dde4dd;border-radius:16px;padding:20px;min-width:0}[hidden]{display:none!important}label,b{display:block;font-weight:700;margin-bottom:8px}input,textarea,button,select{font:inherit;color:inherit;border:1px solid #cad7d1;border-radius:9px;background:white;padding:10px;width:100%;margin-bottom:14px}button{cursor:pointer;width:auto;margin:0;padding:9px 14px}button:hover{background:#e6f2ec}#copy{background:#106454;color:white;flex:1}p{font-size:14px;color:#526c65;margin:8px 0}#out{height:52vh;line-height:1.8;background:#f8faf7;padding:15px;resize:vertical}nav{display:flex;gap:8px;flex-wrap:wrap}summary{cursor:pointer}#msg{color:#09604c} @media(max-width:730px){main{display:block}section{margin-bottom:12px;padding:15px}#out{height:36vh}}
-
-#pick{grid-column:1/-1}#choices,#special{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:7px;margin:10px 0}
-#pick button{text-align:left;font-size:15px;padding:10px}#pick button span{display:block;font-size:13px;color:#346e61}#pick button[aria-pressed=true]{border-color:#10775e;background:#e1f4eb}
-#guide{background:#eff6f0;border-radius:11px;padding:13px;margin:5px 0}#guide p{color:#254742}summary{font-weight:600}#pick summary{padding:6px 0}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#193937;font:16px/1.65 system-ui}
+header{background:#123d39;color:#fff;padding:25px max(5%,(100% - 1020px)/2)}small{color:#b5e4bf;letter-spacing:2px}
+h1{margin:4px 0;font-size:27px}main{width:92%;max-width:1020px;margin:20px auto}
+section{background:#fff;border:1px solid #dde4dd;border-radius:16px;padding:20px;margin-bottom:16px}
+label,b{display:block;font-weight:700;margin-bottom:8px}
+input,textarea,button,select{font:inherit;color:inherit;border:1px solid #cad7d1;border-radius:9px;background:#fff;padding:10px;width:100%;margin-bottom:14px}
+button{cursor:pointer;width:auto;margin:0 6px 8px 0;padding:9px 14px}button:hover{background:#e6f2ec}
+button[aria-pressed=true]{border-color:#10775e;background:#e1f4eb}
+#copy{background:#106454;color:#fff}p{font-size:14px;color:#526c65;margin:8px 0}
+#out{height:46vh;line-height:1.8;background:#f8faf7;padding:15px;resize:vertical;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:7px;margin:10px 0}
+.grid button{text-align:left;font-size:15px}.grid button span{display:block;font-size:13px;color:#346e61}
+#guide{background:#eff6f0;border-radius:11px;padding:13px;margin:5px 0}#guide p{color:#254742}
+.stage{border-left:4px solid #cad7d1;padding:8px 14px;margin:10px 0}.stage.on{border-color:#10775e;background:#f4faf6}
+.gate{font-size:14px;color:#8a5a00;background:#fff7e0;border-radius:8px;padding:8px 12px;margin:6px 0}
+#msg{color:#09604c}summary{cursor:pointer;font-weight:600}
 </style>
-<header><small>RESEARCH DESK　 /　 V2.0</small><h1>研究團隊指令庫</h1>填一次委託，切換角色即可重用。</header>
-<main><section id="pick"><b>我該選哪一種？</b><p>點選最接近的需求，就能查看範例並套用。只想交辦其中一步，可展開下方的獨立角色。</p><div id="choices"></div><details><summary>只做一項工作　·　比較 9 個獨立角色</summary><div id="special"></div></details>
-<details><summary>容易混淆的選項怎麼分？</summary><p>還不知道要問什麼，先用 M2。問題明確、範圍集中用 M3。需要串起多個領域並逐段驗證，選 M4。</p><p>拿到一篇報告，只核對一句話用 M1。整篇要挑錯用 M5。想補新資料、接著做用 M6。</p><p>只查研究方法選 R05，找反例選 R06，核對數字和原文選 R07。想把多份已查核的資料整理成結論，選 R08。</p></details></section><section><label for="topic">01　研究主題</label><input id="topic" placeholder="例：聖嬰現象與原物料價格">
-<label for="goal">目的與範圍（選填）</label><textarea id="goal" rows="3" placeholder="想確認的問題、地區、期間、資料限制或既有檔名"></textarea>
-<label for="mode">02　選擇任務</label><select id="mode"></select>
-<label for="role" id="rl">選擇獨立角色</label><select id="role"></select>
-<div id="guide"></div><p id="hint"></p><details><summary>怎麼用？</summary><p>新專案先用 M2，完整研究用 M4。已經有報告可用 M5，請在目標對話附上原檔。獨立反方研究可另開新對話，只給問題與範圍。</p><p>空白欄位會沿用目標對話的研究背景。本頁僅產生文字，無連網、無自動送出。重新整理會清除輸入。</p></details></section>
-<section><b id="title">03　指令預覽</b><nav><button id="copy">複製完整指令</button><button id="save">下載 TXT</button></nav><p role="status" id="msg">已包含共用規範，可直接貼到研究對話。</p><textarea readonly id="out" aria-label="完整指令"></textarea><p>若無法自動複製，請長按文字並選擇「全選」與「複製」。</p></section></main>
+<header><small>RESEARCH DESK / V3.0</small><h1>研究工作台</h1>先慢慢學，不要一開始就做大研究。這個程式只幫你產生指令文字，不會自己送出。</header>
+<main>
+<section><b>你現在在哪一步？點選你的階段</b>
+<p>像打遊戲過關：一關一關來。選了階段，不屬於這一關的按鈕會變灰，不能按，避免跳級。</p>
+<div id="stages"></div></section>
+
+<section><b>01　主題與目的</b>
+<label>研究主題</label><input id="topic" placeholder="例：月營收動能是否有效">
+<label>目的與限制（選填）</label><textarea id="goal" rows="2" placeholder="想確認的問題、期間、資料限制"></textarea>
+<label>既有資料／報告／過去試過的設定（選填）</label><textarea id="spec" rows="2" placeholder="附檔名、截止日、已試設定；未知就寫未知，不要當零次"></textarea></section>
+
+<section><b>02　選擇任務</b><div class="grid" id="tasks"></div>
+<details><summary>獨立角色 R00–R08（只做一項工作）</summary><div class="grid" id="roles"></div></details>
+<div id="guide"></div></section>
+
+<section><b id="title">03　指令預覽</b>
+<textarea id="out" readonly></textarea>
+<button id="copy">複製完整指令</button><button id="save">下載 TXT</button>
+<p id="msg">貼到研究對話執行。重新整理會清除輸入，請先下載留存。</p></section>
+
+<section><b>不懂的時候，怎麼選才不會錯太多？</b>
+<p>1. 不懂就用大家常用的做法，不要用感覺猜。例如：跟 0050 比較、成本全部算進去。</p>
+<p>2. 先寫好「怎樣算失敗」，做完不能改標準。</p>
+<p>3. 看證據從哪來：官方資料最可信，網路文章最不可信。有沒有人專門找反例？數字有沒有核對過？</p>
+<p>4. 先做小版本試試看，確定方向對了再做大的。</p>
+<p>5. 改得回來的決定可以快；改不回來的（花錢、下單、傳訊息給別人）要先停下來確認。</p></section>
+</main>
 <script>
-const $=id=>document.getElementById(id),roles=[
-['研究總監','檢查委託前提，拆出可驗證的問題，列出優先順序、任務依賴、資料可得性、完成與停止條件。交付研究計畫及可直接分派的任務。整隊時審核最終成果，標明已回答與未回答事項。'],
-['領域探索研究員','參照學術分類、產業協會及專業機構的既有架構，整理領域地圖、參與者、制度變化、關鍵變數、爭議及容易誤用的指標。列出委託人可能漏問的問題與優先順序，區分來源分類與自行整理。'],
-['資料與文獻研究員','用中英文及必要外語搜尋原始統計、論文、公司文件與歷史案例。記錄檢索詞、資料期間、樣本、方法、結果、限制、修訂與缺值。交付來源索引、文獻比較及主張對照表，標記同源轉載。'],
-['專業領域分析師','從實際制度、運作流程及必要條件解釋主要變數。產業題另查供需、產區占比、成本、合約、定價、庫存、週期及替代品。以實際案例對照理論，列出機制、證據、失效條件與缺口。'],
-['跨領域與系統分析師','繪出上下游及跨領域關係，逐段列出影響方向、直接或間接作用、時間差、持續期間、抵銷因素和共同原因。逐條附證據，缺證的環節列為假說。涉及企業時核對實際曝險、獲利及市場反應。'],
-['實證與統計審查員','逐篇檢查研究設計、樣本代表性、效果大小、統計顯著性、因果辨識、偏誤、穩健性及外部適用性。投資研究另查公布時點、前視偏誤、交易成本、基準與流動性。列出各研究能支持與不能支持的主張。'],
-['反方研究員','先依問題獨立找反證與歷史反例，再對照原結論。挑戰必要前提，檢查反向因果、遺漏因素與替代解釋。列出最有力反證、證據品質、可推翻假說的觀察條件及修正建議。找不到反例時交代搜尋範圍。'],
-['獨立查核員','重新開啟原始文件，核對作者、日期、原文位置、更正撤稿、單位、分母、時間、換算與推論。逐項列出原主張、原文依據、查核結果、重大或中等或輕微錯誤、修正及對結論影響。分列未查項目與無法確認項目，揭露抽查範圍。'],
-['綜合研究分析師','排除錯誤資料，依直接性、獨立性、研究品質及適用性比較正反證據。解釋矛盾，交付決策摘要、關鍵數據、機制、判定、失效條件、可用與不可用情境、可能改變結論的新證據及追蹤優先順序。']
-],modes=[['單一角色',''],['M1 快速查證','27'],['M2 領域探索','012'],['M3 專題研究','023578'],['M4 完整研究','012345678'],['M5 獨立審查','5678'],['M6 研究續接','0'],['T01 單次教學（選配）','']];
-roles.forEach((r,i)=>$('role').add(new Option('R0'+i+'　'+r[0],i)));modes.forEach((r,i)=>$('mode').add(new Option(r[0],i)));
-const tips=[
-'查一句話或數字|原句、日期與連結|原始出處及正誤判定|BDI 是否包含輕便型船？',
-'新領域，還不知道問什麼|大方向和想了解的原因|領域地圖與優先問題|研究核能產業應從哪裡開始？',
-'深入比較明確的問題|對象、期間與比較項目|專題結論、數據及限制|0050 和 006208 的持有成本有何差異？',
-'跨產業追查連鎖影響|起點、終點、地區及期間|完整報告、傳導圖及證據表|聖嬰如何透過飼料成本影響台灣畜牧業？',
-'檢查整份報告是否可靠|在研究對話附原報告及來源|錯誤清單及修正後結論|審查營收動能報告有無前視偏誤。',
-'接續舊研究或補新資料|附上舊檔、截止日及待辦|版本差異與更新成果|延續 BDI 研究，補查各船型租約。',
-'只想聽懂一個概念|名詞或段落、希望的深度|一次解說與案例，不排課|用一個例子說明 FFA 基差風險。',
-'規劃研究步驟|研究目的與限制|任務順序與結案條件|如何拆分全球農糧研究？',
-'找出還沒想到的問題|初步題目或現有大綱|研究盲點與新增問題|研究運價漏掉了哪些變數？',
-'只收集原始證據|關鍵字、期間與地區|文獻及原始數據索引|整理黃豆供需資料來源。',
-'拆解單一運作機制|制度、企業或產業|機制說明與適用條件|散裝船的租金如何決定？',
-'追查上下游影響|事件及想追到的終點|逐段證據、時差與抵銷因素|黃豆漲價怎麼傳到豬肉售價？',
-'評估研究方法|論文、樣本與方法段落|偏誤及推論限制|這份研究足以證明因果嗎？',
-'挑戰原始假說|只給假說與範圍，建議另開對話|反例與替代解釋|找出運價上漲而航商未受惠的案例。',
-'核對原文和數字|待核主張與引用文件|逐條核對及更正紀錄|核對報告中船隊占比的分母。',
-'整合已查核的成果|多份報告與查核紀錄|決策摘要及未解爭議|彙整各研究對飼料價格的不同結論。'
-].map(x=>x.split('|'));
-const buttons=tips.map((t,i)=>{
-let b=document.createElement('button');b.innerHTML='<span>'+(i<7?modes[i+1][0]:'R0'+(i-7)+' '+roles[i-7][0])+'</span>'+t[0];
-b.onclick=()=>{$('mode').value=i<7?i+1:0;if(i>=7)$('role').value=i-7;render();$('topic').closest('section').scrollIntoView({block:'start'})};
-$(i<7?'choices':'special').append(b);return b});
+const $=id=>document.getElementById(id);
+const stages=[
+['L0 先搞懂流程','只看說明，還不做研究','你能用自己的話說出每個模式在做什麼','不用花錢'],
+['L1 先看地圖','先了解這個領域長什麼樣、有哪些重要問題','你能說出自己最想問的三個問題','小'],
+['L2 只問一個問題','挑一個問題查到底','你能用自己的話複述結論和理由','中'],
+['L3 先規劃，不實跑','先確認資料拿不拿得到、規則怎麼定、怎樣算失敗','計畫寫好並固定，不再改','小'],
+['L4 真的跑一次','照計畫跑回測，再檢查結果可不可信','結果照事先寫好的標準判定，不改標準','大，最後才做']];
+let stage=0;
+stages.forEach((s,i)=>{let d=document.createElement('div');d.className='stage'+(i==0?' on':'');
+d.innerHTML='<b>'+s[0]+'</b>'+s[1]+'<div class="gate">過關標準：'+s[2]+'｜資源：'+s[3]+'</div>';
+d.onclick=()=>{stage=i;document.querySelectorAll('.stage').forEach((e,j)=>e.classList.toggle('on',j==i));render()};
+$('stages').append(d)});
+
+const roles=[
+['研究總監','檢查委託前提，拆出可驗證的問題，列優先順序、依賴、資料可得性、完成與停止條件。交付研究計畫；整隊時審核成果，標明已回答與未回答。'],
+['領域探索研究員','參照學術與產業既有架構整理領域地圖、參與者、制度變化、關鍵變數、爭議與易誤用指標；列委託人可能漏問的問題，區分來源分類與自行整理。'],
+['資料與文獻研究員','中英文搜尋原始統計、論文、公司文件與歷史案例；記錄檢索詞、期間、樣本、方法、限制；交付來源索引與主張對照，標記同源轉載。'],
+['專業領域分析師','從制度、流程與必要條件解釋主要變數；產業題查供需、占比、成本、合約、定價、庫存、週期、替代品；列機制、證據、失效條件。'],
+['跨領域與系統分析師','繪上下游關係，逐段列方向、直接／間接、時間差、持續期間、抵銷因素與共同原因；缺證環節列為假說。'],
+['實證與統計審查員','檢查研究設計、樣本、效果大小、顯著性、因果辨識與偏誤；投資研究另查公布時點、前視偏誤、成本、基準與流動性。'],
+['反方研究員','先獨立找反證與歷史反例再對照原結論；挑戰前提、反向因果與替代解釋；找不到反例交代搜尋範圍。'],
+['獨立查核員','重開原始文件核對作者、日期、位置、單位、分母、換算；逐項列錯誤等級與修正，分列未查與無法確認。'],
+['綜合研究分析師','排除錯誤資料，依直接性、獨立性、品質與適用性比較正反證據；交付決策摘要、判定、失效條件與追蹤優先順序。']];
+const modes=[
+['M1 快速查證','27','查一句話或數字','原句、日期與連結','原始出處及正誤判定'],
+['M2 領域探索','012','新領域還不知道問什麼','大方向與想了解的原因','領域地圖與優先問題'],
+['M3 專題研究','023578','深入比較明確問題','對象、期間與比較項目','專題結論、數據及限制'],
+['M4 完整研究','012345678','跨領域追查連鎖影響','起點、終點、地區及期間','完整報告與證據表'],
+['M5 獨立審查','5678','檢查整份報告是否可靠','附原報告及來源','錯誤清單及修正後結論'],
+['M6 研究續接','0','接續舊研究或補新資料','附舊檔、截止日及待辦','版本差異與更新成果'],
+['B1 回測劃界','BT1','只有想法或策略未定稿','主題與已知規則','可交給 B2 的計畫卡，不跑績效'],
+['B2 執行回測','BT2','已有明確策略與凍結計畫','定稿、資料或可取得來源','有限回測結果與全部試驗紀錄'],
+['B3 審查結案','BT3','已有回測結果','舊報告、程式及試驗紀錄','可信度審查與停止判定'],
+['T01 單次教學','T','只想聽懂一個概念','名詞或段落、希望深度','一次解說與案例，不排課']];
+const stageAllow=[[],[1,9],[0,2,9],[6,9],[7,8,4,5]];
+let sel={type:'mode',idx:1};
+function mkBtn(parent,label,sub,fn){let b=document.createElement('button');b.innerHTML=label+'<span>'+sub+'</span>';b.onclick=fn;parent.append(b);return b}
+const taskBtns=modes.map((m,i)=>mkBtn($('tasks'),m[0],m[2],()=>{sel={type:'mode',idx:i};render()}));
+const roleBtns=roles.map((r,i)=>mkBtn($('roles'),'R0'+i+' '+r[0],r[1].slice(0,26)+'…',()=>{sel={type:'role',idx:i};render()}));
+const bt={
+BT1:'先查策略機制、既有文獻及真實資料可得性，提出最小可行的回測計畫。說明排除項目及理由。僅檢查資料結構、涵蓋與品質，不得查看策略績效。可按依據提出預設值，重大缺口集中列出。輸出可複製的計畫卡、版本、尚待決定事項與是否可執行。',
+BT2:'本次明確授權依定稿執行有限歷史回測。先核對計畫與過往測試，逐項列出剩餘額度；規則、門檻、成本或樣本不足就停在可行性報告。執行前凍結計畫，先用小型人工案例驗算。只跑指定版本，逐筆記錄成交與費用。輸出計畫、資料來源與版本、可重現程式、交易清單、績效與基準表、全部試驗紀錄及限制。無法實跑須明說，不得虛構結果。',
+BT3:'只審計既有成果，不另跑策略或新增參數。比對凍結計畫及實際執行紀錄，核對樣本污染、資料洩漏、成本、退市、基準、漏報失敗版本及事後改規則。抽核交易和績效算術，列可保留、須撤回、未核實項目，判定結案或因資料缺口停止。'};
 function render(){
-const m=+$('mode').value,r=+$('role').value,ids=m?modes[m][1]:String(r),title=m?modes[m][0]:'R0'+r+' '+roles[r][0];
-$('rl').hidden=$('role').hidden=!!m;
-$('title').textContent='03　'+title;
-$('hint').textContent=m===7?'只執行指定的單次教學。':ids.split('').map(i=>roles[i][0]).join(' · ')+(m===6?' ＋ 所需角色':'');
-const index=m?m-1:r+7,t=tips[index];buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-$('guide').innerHTML='<strong>'+t[0]+'</strong><p>請提供　'+t[1]+'</p><p>會得到　'+t[2]+'</p><p>範例　'+t[3]+'</p>';
-let text=['研究團隊 V2.0｜'+title,'研究主題｜'+($('topic').value.trim()||'沿用目前對話的研究主題，若無主題請先詢問。'),'委託目的與限制｜'+($('goal').value.trim()||'依本次委託與已有資料界定，註明必要假設。'),
-'以繁體中文先給結論，專有名詞首次出現附白話解釋。不得自動建立課程、測驗、複習或追蹤排程。'];
-if(m===7)text.push('T01 專業教學顧問｜只針對本次指定內容教學，優先使用已查核資料，附真實例子與來源。僅在明確要求時出題。');
-else{
-text.push('【執行範圍】'+(m===0?'只執行下列角色任務，不自動延伸為整隊研究。':m===6?'先讀取既有報告、來源及進度，對照版本與資料截止日，列出已完成、待修正及缺口。依需要選用下列職能補查並執行，交付新舊差異、整合成果及續接紀錄。缺檔時指出需要哪些檔案。':'依下列分工實際執行，整合成一份成果。若支援獨立子代理，可分工執行。盡可能讓反方先獨立檢索，查核後修正重大錯誤，再形成結論。揭露獨立性限制，不把角色意見視為獨立證據。'));
-for(let i of (m===6?'012345678':ids))text.push('R0'+i+' '+roles[i].join('｜'));
-text.push('【共用研究規範】主動查找可追溯的多方實際資料，優先使用原始統計、正式文件及學術研究。不得預設假說成立。追溯共同來源，避免重複計算。無法連網或取得原文時明示限制，不得虛構、補值或聲稱完成查核。區分事實、實測數據、研究結果、機構觀點、團隊推論、假說與未知。相關性不可直接解讀為因果。','未經另行要求，不自建模型、回測、代理指標、最佳化參數或推估歷史缺值，不捏造可信度。僅作必要換算、口徑統一、加總與差異比較，保留原值及算法。','【交付】依任務適用性編列問題 Q、主張 C、來源 S、數據 D、查核 V、缺口 G 的對照。來源分 E1 官方、E2 學術、E3 企業、E4 國際組織與協會、E5 專業研究、E6 媒體訪談、E7 非正式資料、E8 未驗證推論。附作者或機構、日期、期間、單位、網址或 DOI、頁表位置與全文或摘要等取得狀態。','重要結論標記 A 已確認、B 有條件成立、C 證據不足、D 不成立、E 無法驗證。說明支持與反面證據、限制、失效條件及可改變判定的新資料。保留未解決問題，不強行下結論。只執行研究，不安排教學。');
-if(m===4)text.push('完整研究另交付一頁摘要、完整報告、證據表、查核修正紀錄與後續方向。可建立檔案時提供 HTML、Excel、合法可保存的研究備份 ZIP 及版本進度 JSON。單項受阻時繼續其他工作，資料已足或合理途徑用盡時記錄判定及停止原因。');}
-$('out').value=text.join('\n\n');$('out').scrollTop=0;$('msg').textContent='已包含共用規範，可直接貼到研究對話。'}
-for(let id of ['mode','role','topic','goal'])$(id).oninput=render;render();
-$('copy').onclick=async()=>{let a=$('out'),ok=false;try{await navigator.clipboard.writeText(a.value);ok=true}catch{a.focus();a.select();try{ok=document.execCommand('copy')}catch{}}$('msg').textContent=ok?'已複製，請貼到研究對話。':'請長按下方文字，全選後複製。'};
-$('save').onclick=()=>{let a=document.createElement('a');a.download='Research_'+($('mode').value==='0'?'R0'+$('role').value:$('mode').selectedOptions[0].text.split(' ')[0])+'.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',$('out').value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ const allow=stageAllow[stage];
+ taskBtns.forEach((b,i)=>{b.disabled=stage>0&&!allow.includes(i);b.style.opacity=b.disabled?.35:1;
+  b.setAttribute('aria-pressed',String(sel.type=='mode'&&sel.idx==i))});
+ roleBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(sel.type=='role'&&sel.idx==i)));
+ const topic=$('topic').value.trim()||'沿用目前對話的研究主題，若無主題請先詢問。';
+ const goal=$('goal').value.trim()||'依本次委託與已有資料界定，註明必要假設。';
+ const spec=$('spec').value.trim();
+ let title,text;
+ if(sel.type=='role'){title='R0'+sel.idx+' '+roles[sel.idx][0];
+  $('guide').innerHTML='<strong>'+title+'</strong><p>'+roles[sel.idx][1]+'</p>';
+  text=['研究團隊 V3.0｜'+title,'目前學習階段｜'+stages[stage][0]+'（'+stages[stage][1]+'）',
+  '研究主題｜'+topic,'委託目的與限制｜'+goal,
+  '以繁體中文先給結論，專有名詞首次出現附白話解釋。不得自動建立課程、測驗、複習或追蹤排程。',
+  '【執行範圍】只執行下列角色任務，不自動延伸為整隊研究。',
+  'R0'+sel.idx+' '+roles[sel.idx].join('｜')];
+ }else{const m=modes[sel.idx];title=m[0];
+  $('guide').innerHTML='<strong>'+m[2]+'</strong><p>請提供　'+m[3]+'</p><p>會得到　'+m[4]+'</p>';
+  text=[(m[1].startsWith('BT')?'策略回測':'研究團隊 V3.0')+'｜'+title,
+  '目前學習階段｜'+stages[stage][0]+'（'+stages[stage][1]+'；過關標準：'+stages[stage][2]+'）',
+  '研究主題／問題｜'+topic,'委託目的與限制｜'+goal];
+  if(spec)text.push('既有資料與試驗紀錄｜'+spec);
+  text.push('以繁體中文先給結論，專有名詞首次出現附白話解釋。不得自動建立課程、測驗、複習或追蹤排程。');
+  if(m[1]=='T')text.push('T01 專業教學顧問｜只針對本次指定內容教學，優先使用已查核資料，附真實例子與來源。僅在明確要求時出題。');
+  else if(m[1].startsWith('BT')){
+   text.push(bt[m[1]]);
+   if(m[1]!='BT3')text.push('【總量】同一研究問題累計限一個主假說、一個市場或投資範圍、一套固定交易規則、一個基準、一個主要判定指標。一次主測試，另最多 2 項事前列名的壓力測試。若原計畫更嚴，從嚴。每項壓力只改一個執行條件，禁止排列組合、選優或用壓力結果替換主結果。');
+   else text.push('核對原計畫上限，缺少原計畫時標為無法確認。新增測試額度為零。');
+   text.push('【計畫卡】記錄問題、經濟機制、資料來源與截止日、起訖理由、歷史成分與下市處理、訊號公式與可得時刻、進出場、部位、調倉、不可成交處理、費稅滑價、股利與公司行動、幣別及可比基準。預先定義主要指標、比較門檻、風險限制、失敗與證據不足的判準。列明範圍外事項。禁止為求漂亮數字調整期間。',
+   '【樣本】依訊號頻率、持有期重疊、獨立事件數及市場狀態說明最低資料要求。若無依據，不硬設年數或勝率，僅作描述。使用當時已可取得的資料，訊號後最早可成交時點交易。不得用今日成分倒推、未公開修訂值、虛構數據或任意代理補缺。',
+   '【驗證】分開探索期與時間在後的未看樣本。最終驗證一次，不能看完再調整。已看過或無法確認獨立性的資料只列探索性結果。記錄所有曾試版本及失敗結果，不跨對話重置額度（試驗紀錄由委託人保存並每次附上）。',
+   '【停止】完成預定項目、額度用盡、必要資料缺失或無法排除重大偏誤即停止。績效不佳、結果不顯著都不觸發加測。只有可重現的程式或資料錯誤可在原規則下更正一次，保留前後差異。新想法只列待辦。',
+   '【交付核對表】成果開頭必須附核對表，逐項寫明：①計畫是否先經委託人確認（未確認不得展開大研究或實跑）②完成與失敗判準是否事前定義③每個重要數字來源等級（E1–E8）與可點開核對的連結④反方是否先獨立找反例、找到什麼⑤查核員抽查了哪些、發現哪些錯誤⑥未查與無法確認的項目。缺任一項，交付視為未完成，委託人可退回補齊。',
+   '先列判定與理由，再列證據、來源連結、限制、試驗使用量與停止原因。區分達標、未達標、證據不足與無法執行。僅作歷史研究，不下單、不排程、不安排教學。');
+  }else{
+   text.push('【執行範圍】'+(sel.idx==5?'先讀取既有報告、來源及進度，對照版本與資料截止日，列出已完成、待修正及缺口。依需要選用下列職能補查並執行，交付新舊差異、整合成果及續接紀錄。缺檔時指出需要哪些檔案。':'依下列分工實際執行，整合成一份成果。若支援獨立子代理，可分工執行。盡可能讓反方先獨立檢索，查核後修正重大錯誤，再形成結論。揭露獨立性限制，不把角色意見視為獨立證據。'));
+   for(let i of (sel.idx==5?'012345678':m[1]))text.push('R0'+i+' '+roles[i].join('｜'));
+  }
+ }
+ if(!(sel.type=='mode'&&modes[sel.idx][1].startsWith('BT'))&&!(sel.type=='mode'&&modes[sel.idx][1]=='T'))
+  text.push('【共用研究規範】主動查找可追溯的多方實際資料，優先使用原始統計、正式文件及學術研究。不得預設假說成立。追溯共同來源，避免重複計算。無法連網或取得原文時明示限制，不得虛構、補值或聲稱完成查核。區分事實、實測數據、研究結果、機構觀點、團隊推論、假說與未知。相關性不可直接解讀為因果。',
+  '未經另行要求，不自建模型、回測、代理指標、最佳化參數或推估歷史缺值，不捏造可信度。僅作必要換算、口徑統一、加總與差異比較，保留原值及算法。研究結論要進回測，須先經 B1 劃界並凍結計畫卡。',
+  '【交付】依任務適用性編列問題 Q、主張 C、來源 S、數據 D、查核 V、缺口 G 的對照。來源分 E1 官方、E2 學術、E3 企業、E4 國際組織與協會、E5 專業研究、E6 媒體訪談、E7 非正式資料、E8 未驗證推論。附作者或機構、日期、期間、單位、網址或 DOI、頁表位置與取得狀態。',
+  '【交付核對表】成果開頭必須附核對表，逐項寫明：①計畫是否先經委託人確認（未確認不得展開大研究或實跑）②完成與失敗判準是否事前定義③每個重要數字來源等級（E1–E8）與可點開核對的連結④反方是否先獨立找反例、找到什麼⑤查核員抽查了哪些、發現哪些錯誤⑥未查與無法確認的項目。缺任一項，交付視為未完成，委託人可退回補齊。',
+  '重要結論標記 A 已確認、B 有條件成立、C 證據不足、D 不成立、E 無法驗證。說明支持與反面證據、限制、失效條件及可改變判定的新資料。保留未解決問題，不強行下結論。只執行研究，不安排教學。');
+ $('title').textContent='03　'+title;$('out').value=text.join('\n\n');$('out').scrollTop=0;
+}
+for(let id of ['topic','goal','spec'])$(id).oninput=render;render();
+$('copy').onclick=async()=>{let a=$('out'),ok=false;try{await navigator.clipboard.writeText(a.value);ok=true}catch{a.focus();a.select();try{ok=document.execCommand('copy')}catch{}}$('msg').textContent=ok?'已複製，請貼到研究對話。':'請長按文字，全選後複製。'};
+$('save').onclick=()=>{let a=document.createElement('a');a.download='ResearchDesk_V3.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',$('out').value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 </script></html>
